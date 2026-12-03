@@ -122,7 +122,7 @@ def build():
         <span class="card-meta"><span class="card-y">{y}</span><span class="card-no">No.{b["no"]}</span></span>
         <span class="card-jp">{E(b["jp"])}</span>
         <span class="card-en">VILLA {b["en"]}</span>
-        <span class="card-d">{E(b["district"])}<span class="cd-x"><span class="dot">・</span>{y}年{m}月<span class="nw">竣工</span></span></span>
+        <span class="card-d"><span class="cd-i">{E(b["district"])}</span><span class="cd-i cd-x">{y}年{m}月竣工</span></span>
       </a></li>''')
     rows = []
     for v in VACANCIES["buildings"]:

@@ -64,7 +64,9 @@ sup{font-size:.42em;vertical-align:top;position:relative;top:.15em;margin-left:.
 .card-no{font:400 10px/1 var(--label);letter-spacing:.2em;color:var(--mute)}
 .card-jp{display:block;margin-top:14px;font-size:17px;letter-spacing:.08em;line-height:1.5}
 .card-en{display:block;margin-top:4px;font:400 10px/1.6 var(--label);letter-spacing:.22em;color:var(--mute)}
-.card-d{display:block;margin-top:8px;font-size:12.5px;color:var(--ink2)}
+.card-d{display:flex;flex-wrap:wrap;clip-path:inset(0 0 0 1.6em);margin:8px 0 0 -1.6em;font-size:12.5px;color:var(--ink2)}
+.cd-i{position:relative;margin-left:1.6em;white-space:nowrap}
+.cd-i::before{content:"・";position:absolute;left:-1.3em;color:var(--silver)}
 
 /* vacancy teaser */
 .vt-asof{font:400 11px/1 var(--label);letter-spacing:.16em;color:var(--mute);margin-bottom:18px}
