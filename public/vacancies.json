@@ -1,6 +1,6 @@
 {
   "_使い方": "空室情報はこのファイルだけで更新できます。updated に日付、units に住戸を追加・削除してください。満室の場合は units を [] にします。",
-  "updated": "2026/12/03",
+  "updated": "2026/12/07",
   "buildings": [
     {
       "slug": "bianca",
@@ -52,16 +52,7 @@
       "tagline": [
         "人気の原宿・神宮前エリア"
       ],
-      "units": [
-        {
-          "room": "503号室",
-          "badge": "入居 1月中旬以降",
-          "area": "81.13㎡ (24.54坪)",
-          "rent": "490,000円",
-          "flyer": "https://villa-series-assets.pages.dev/img/95f0b2f070aa-s.webp",
-          "pdf": "https://villa-series-assets.pages.dev/files/9d90d4_1f99d52544954b4b87ecaffae9fdebae.pdf"
-        }
-      ]
+      "units": []
     }
   ]
 }
