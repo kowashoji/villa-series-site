@@ -12,7 +12,8 @@ E = html.escape
 def key(i): return re.split(r"[~.]", i)[0][:12]
 A = "https://villa-series-assets.pages.dev"
 def L(i): return f"{A}/img/{key(i)}-l.webp"
-def S(i): return f"{A}/img/{key(i)}-s.webp"
+def S(i): return i if str(i).startswith("/") else f"{A}/img/{key(i)}-s.webp"
+def PDF(f): return f if f.startswith("/") else f"{A}/files/{f}"
 BY = {b["slug"]: b for b in B}
 for n, b in enumerate(B): b["no"] = f"{n+1:02d}"
 VAC = {v["slug"]: v for v in VACANCIES["buildings"]}
@@ -103,7 +104,7 @@ def write(path, h): open(f"{OUT}/{path}.html", "w", encoding="utf-8").write(h.re
 def ym(b): return b["built"][:4], b["built"][5:7]
 
 def unit_html(v, u):
-    return f'''<a class="unit" href="{A}/files/{u["pdf"]}" target="_blank" rel="noopener">
+    return f'''<a class="unit" href="{PDF(u["pdf"])}" target="_blank" rel="noopener">
           <img src="{S(u["flyer"])}" alt="{E(BY[v["slug"]]["jp"])} {E(u["room"])} 物件資料" loading="lazy">
           <span class="u-t"><span class="u-room">{E(u["room"])}</span><span class="u-badge">{E(u["badge"])}</span>
           <span class="u-row"><span class="u-k">専有面積</span>{E(u["area"])}</span><span class="u-row"><span class="u-k">賃料（税込）</span>{E(u["rent"])}</span></span>
@@ -127,7 +128,7 @@ def build():
     rows = []
     for v in VACANCIES["buildings"]:
         for u in v["units"]:
-            rows.append(f'<li><a href="{A}/files/{u["pdf"]}" target="_blank" rel="noopener" aria-label="{E(BY[v["slug"]]["jp"])} {E(u["room"])} 物件資料（PDF）"><span class="vr-b">{E(BY[v["slug"]]["jp"])}</span><span class="vr-r">{E(u["room"])}</span><span class="vr-a">{E(u["area"])}</span><span class="vr-p">{E(u["rent"])}</span><span class="vr-n">{E(u["badge"])}</span><span class="arr" aria-hidden="true">↗</span></a></li>')
+            rows.append(f'<li><a href="{PDF(u["pdf"])}" target="_blank" rel="noopener" aria-label="{E(BY[v["slug"]]["jp"])} {E(u["room"])} 物件資料（PDF）"><span class="vr-b">{E(BY[v["slug"]]["jp"])}</span><span class="vr-r">{E(u["room"])}</span><span class="vr-a">{E(u["area"])}</span><span class="vr-p">{E(u["rent"])}</span><span class="vr-n">{E(u["badge"])}</span><span class="arr" aria-hidden="true">↗</span></a></li>')
     desc_home = "VILLA SERIES（ビラ・シリーズ）は、興和商事株式会社 不動産事業部が手がける都市型デザイナーズ・マンションブランドです。洗練されたデザインと上質な暮らしを追求し、独創性ある住宅空間を提供しています。"
     home = header() + f'''<section class="intro wrap">
   <div class="intro-t">
@@ -334,10 +335,11 @@ def build():
     # ---------------- data + static ----------------
     vj = {"_使い方": "空室情報はこのファイルだけで更新できます。updated に日付、units に住戸を追加・削除してください。満室の場合は units を [] にします。", "updated": VACANCIES["updated"],
           "buildings": [{"slug": v["slug"], "name": BY[v["slug"]]["jp"], "en": "VILLA " + BY[v["slug"]]["en"], "address": BY[v["slug"]]["address"], "map": BY[v["slug"]].get("map") or BY[v["slug"]]["address"], "tagline": v["tagline"],
-                         "units": [{"room": u["room"], "badge": u["badge"], "area": u["area"], "rent": u["rent"], "flyer": S(u["flyer"]), "pdf": A + "/files/" + u["pdf"]} for u in v["units"]]}
+                         "units": [{"room": u["room"], "badge": u["badge"], "area": u["area"], "rent": u["rent"], "flyer": S(u["flyer"]), "pdf": PDF(u["pdf"])} for u in v["units"]]}
                         for v in VACANCIES["buildings"]]}
     json.dump(vj, open(f"{OUT}/vacancies.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     for f in ("style.css", "site.js"): shutil.copy(f"/home/claude/vs/src2/{f}", OUT)
+    shutil.copytree("/home/claude/vs/src2/units", f"{OUT}/units")
     for f in ("favicon-32.png", "apple-touch-icon.png", "mark.png"): shutil.copy(f"/home/claude/vs/src/{f}", OUT)
     urls = ["/"] + [f"/{b['slug']}" for b in B] + ["/availability", "/contact"]
     open(f"{OUT}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")

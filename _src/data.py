@@ -86,9 +86,12 @@ B = [
 
 # Vacancies (as on the live page, 2026/11/16)
 VACANCIES = {
-  "updated": "2026/12/16",
+  "updated": "2026/12/17",
   "buildings": [
-    {"slug": "bianca", "tagline": ["国内外の雑誌に紹介されたビラシリーズの原点"], "units": []},
+    {"slug": "bianca", "tagline": ["国内外の雑誌に紹介されたビラシリーズの原点"],
+     "units": [
+       {"room": "508号室", "badge": "12月末退去予定", "area": "14.77㎡ (4.46坪)", "rent": "110,000円",
+        "flyer": "/units/bianca-508.webp", "pdf": "/units/bianca-508.pdf"}]},
     {"slug": "moderna", "tagline": ["表参道駅・渋谷駅から2アクセスの好立地", "エントランスロビー", "無料レンタルスペース（月４時間まで）"],
      "units": [
        {"room": "A508号室", "badge": "１月末退去予定", "area": "25.12㎡ (7.62坪)", "rent": "184,800円",
