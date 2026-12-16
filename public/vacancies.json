@@ -1,6 +1,6 @@
 {
   "_使い方": "空室情報はこのファイルだけで更新できます。updated に日付、units に住戸を追加・削除してください。満室の場合は units を [] にします。",
-  "updated": "2026/12/07",
+  "updated": "2026/12/16",
   "buildings": [
     {
       "slug": "bianca",
@@ -25,14 +25,6 @@
         "無料レンタルスペース（月４時間まで）"
       ],
       "units": [
-        {
-          "room": "B403・4号室",
-          "badge": "12月初旬退去予定",
-          "area": "41.72㎡ (12.62坪)",
-          "rent": "308,000円",
-          "flyer": "https://villa-series-assets.pages.dev/img/75d89d6c41fd-s.webp",
-          "pdf": "https://villa-series-assets.pages.dev/files/9d90d4_d3ae7f96f2014669a816ead80fe017c6.pdf"
-        },
         {
           "room": "A508号室",
           "badge": "１月末退去予定",
